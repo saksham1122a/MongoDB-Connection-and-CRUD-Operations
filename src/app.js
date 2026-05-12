@@ -13,9 +13,10 @@ DELETE /notes/:id - delete a note by id
 */
 
 app.post("/notes", async (req,res)=> { // async function to handle the post request to create a new note
-    // async await isiliye ki humko nahi pta ki humara data server se database pe kab pahunchega. To hum async await ka use karte hai jisse hum apne code ko asynchronous bana sakte hai. Isse hum apne code ko synchronous ki tarah likh sakte hai jisse humko apne code ko samajhne me asani hoti hai.
-    const data = req.body; // get the data from request body
-    await noteModel.create({
+    // async await isiliye ki humko nahi pta ki humara data server se database pe kab pahunchega. To usko handle karne ka kaam krega
+    const data = req.body;  /* {title,description}  */
+     // get the data from request body
+    await noteModel.create({   // noteModel mein create kar rahe hi hum note
         title:data.title,  // create a new note using the noteModel and pass the title and description from the request body
         description:data.description 
     });
@@ -23,5 +24,15 @@ app.post("/notes", async (req,res)=> { // async function to handle the post requ
         message:"Note created successfully"
     })
 })
+
+app.get("/notes", async (req,res)=> { // async function to handle the get request to get all notes
+   const notes = await noteModel.find(); // find all notes from the database using the noteModel
+    // return array []
+   res.status(200).json({
+        message:"Notes fetched successfully"
+    })
+})
+
+
 
 module.exports = app;  // export the app instance
