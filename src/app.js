@@ -63,6 +63,20 @@ app.delete("/notes/:id", async (req,res) => {
 })
 // ess baar POSTMAN pe id ki jagah pe actual id dalni hogi joh database mein store hai tabhi delete hoga
 
+app.patch("/notes/:id", async (req,res) => {
+    const id = req.params.id; // get the id from the request parameters
+    const data = req.body; // get the data from the request body
 
+    // this menthod takes two arguments, first on what basis we want to updates the note and second is the data which we want to update
+    await noteModel.findOneAndUpdate(
+        { _id : id },
+        { // find the note with the given id and update it with the new data
+        title:data.title, // update the title and description of the note with the new data from the request body
+        description:data.description
+    })
+    res.status(200).json({
+        message:"Note updated successfully"
+    })
+})
 
 module.exports = app;  // export the app instance
