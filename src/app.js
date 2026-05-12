@@ -26,12 +26,42 @@ app.post("/notes", async (req,res)=> { // async function to handle the post requ
 })
 
 app.get("/notes", async (req,res)=> { // async function to handle the get request to get all notes
-   const notes = await noteModel.find(); // find all notes from the database using the noteModel
+
+    //    const notes = await noteModel.findOne({
+//         title:"test_title" // find the note with title "Note 1" from the database using the noteModel
+//    }); // find all notes from the database using the noteModel
     // return array []
+
+    const notes = await noteModel.find(); // find all notes from the database using the noteModel   
+// we can pass condition in find method as well and it will return all the notes which satisfy the condition
+
+    // const notes = await noteModel.find({
+    // title:"test_title" // find the note with title "Note 1" from the database using the noteModel   
+    // })
+
    res.status(200).json({
+        notes: notes, // return the notes in the response
         message:"Notes fetched successfully"
     })
 })
+
+/* find : gauranted return array or array of objects and all the elements present
+   
+   findOne : return single object with respect to the query and if there are multiple elements present with the same query then it will return the first element only
+
+ */
+
+app.delete("/notes/:id", async (req,res) => {
+    const id = req.params.id; // get the id from the request parameters
+
+    await noteModel.findOneAndDelete({
+        _id : id // _id isiliye kyunki database mein id ko _id ke naam se store kiya jata hai
+    })
+    res.status(200).json({
+        message:"Note deleted successfully"
+    })
+})
+// ess baar POSTMAN pe id ki jagah pe actual id dalni hogi joh database mein store hai tabhi delete hoga
 
 
 
